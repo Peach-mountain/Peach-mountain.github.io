@@ -18,7 +18,11 @@
   let wheelTimer;
 
   const indexFromHash = () => {
-    const match = location.hash.match(/^#(?:slide-)?(\d+)$/);
+    const hash = location.hash.slice(1);
+    const id = /^\d+$/.test(hash) ? `slide-${Number(hash)}` : hash;
+    const index = slides.findIndex(slide => slide.id === id);
+    if (index >= 0) return index;
+    const match = id.match(/^slide-(\d+)$/);
     return match ? Number(match[1]) - 1 : 0;
   };
   slides.forEach((slide, index) => {
@@ -57,8 +61,8 @@
     next.disabled = current === slides.length - 1;
     document.title = `${slides[current].dataset.title} · Zhishan Tao`;
     if (updateHash) {
-      try { history.replaceState(null, '', `#slide-${current + 1}`); }
-      catch { location.hash = `slide-${current + 1}`; }
+      try { history.replaceState(null, '', `#${slides[current].id}`); }
+      catch { location.hash = slides[current].id; }
     }
   }
   prev.addEventListener('click', () => go(current - 1));
@@ -121,7 +125,7 @@
     button.addEventListener('click', () => {
       const image = button.querySelector('img');
       const enlarged = dialog.querySelector('img');
-      enlarged.src = image.currentSrc || image.src;
+      enlarged.src = button.dataset.zoomSrc || image.currentSrc || image.src;
       enlarged.alt = image.alt;
       zoomTrigger = button;
       dialog.showModal();

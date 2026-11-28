@@ -84,17 +84,31 @@ img { display: block; max-width: 100%; }
 .exp-item .award-dates { font-size: calc(13px + 2px); margin-top: 5px; }
 .research-interests { border-left: 2px solid var(--coral); padding: 8px 0 8px 26px; }
 .research-interests p { font-size: calc(clamp(20px,1.8vw,29px) + 2px); line-height: 1.2; letter-spacing: -.025em; margin: 24px 0 0; }
-.work-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,1.5vw,24px); align-items: stretch; align-self: center; }
+.work-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,1.5vw,24px); align-items: stretch; align-self: center; }
 .work-card { min-width: 0; padding: 17px 17px 23px; border: 1px solid var(--line); background: rgba(255,255,255,.72); transition: transform .32s var(--ease), box-shadow .32s var(--ease); }
 .work-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
 .work-card-head { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: calc(11px + 2px); font-weight: 780; letter-spacing: .11em; text-transform: uppercase; }
 .work-card-head span:first-child { color: var(--accent); }
 .work-card-media { height: clamp(126px,19vh,205px); margin: 14px 0 22px; display: block; overflow: hidden; background: white; }
 .work-card-media img { width: 100%; height: 100%; object-fit: contain; }
+.internship-card-media { display: grid; place-content: center; gap: 6px; text-align: center; background: var(--mint); }
+.internship-card-media strong { color: var(--ink); font-size: clamp(21px,2.2vw,34px); letter-spacing: -.04em; }
+.internship-card-media span { color: var(--muted); font-size: 13px; }
+.interview-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .work-card h3 { margin: 0 0 12px; font-size: clamp(22px,2vw,31px); line-height: 1; letter-spacing: -.035em; }
 .work-card p { margin: 0; color: var(--muted); font-size: calc(clamp(14px,1.1vw,18px) + 2px); line-height: 1.42; }
 .work-status { display: block; color: var(--accent); font-size: calc(11px + 2px); font-weight: 700; margin-top: 22px; line-height: 1.5; }
 .concept-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: clamp(28px,5vw,80px); }
+.temporal-example.media-frame { padding: clamp(14px,2.3vw,32px); }
+.temporal-query { margin: 14px 0 22px; font-size: clamp(17px,1.65vw,26px); font-weight: 650; letter-spacing: -.02em; }
+.temporal-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: clamp(14px,1.3vw,19px); }
+.temporal-table th, .temporal-table td { padding: 11px 8px; border-block-start: 1px solid var(--line); overflow-wrap: anywhere; }
+.temporal-table th { color: var(--muted); font-size: .85em; font-weight: 650; }
+.temporal-table th:last-child, .temporal-table td:last-child { background: var(--mint); }
+.temporal-target { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; font-size: clamp(15px,1.4vw,20px); }
+.temporal-target span { color: var(--muted); }
+.intern-training.results-layout { grid-template-columns: minmax(0,1.45fr) minmax(0,.55fr); }
+.cases-layout.resight-overview .media-frame img { max-height: 46vh; }
 .media-frame { width: 100%; padding: clamp(10px,1vw,15px); background: white; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .zoom-image { display: block; border: 0; padding: 0; width: 100%; background: white; cursor: zoom-in; }
 .media-frame img { width: 100%; height: auto; max-height: 49vh; object-fit: contain; }
@@ -234,7 +248,7 @@ img { display: block; max-width: 100%; }
   .education-layout { grid-template-columns: 1fr; gap: 30px; }
   .research-interests { display: flex; align-items: center; gap: 24px; }
   .research-interests p { margin: 0; font-size: calc(17px + 2px); }
-  .work-cards { align-items: stretch; }
+  .work-cards { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
   .work-card { padding: 12px; }
   .work-card h3 { font-size: 22px; }
   .work-card p { font-size: calc(14px + 2px); }
@@ -284,7 +298,7 @@ img { display: block; max-width: 100%; }
   .exp-item .achievement { font-size: calc(12px + 2px); }
   .research-interests { display: block; }
   .research-interests p { margin-top: 16px; }
-  .work-cards, .concept-layout, .results-layout, .gest-layout, .laser-results { grid-template-columns: 1fr; }
+  .work-cards, .concept-layout, .results-layout, .intern-training.results-layout, .gest-layout, .laser-results { grid-template-columns: 1fr; }
   .work-cards { gap: 18px; }
   .work-card { padding: 17px; }
   .work-card-media { height: 140px; }

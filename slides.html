@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffdfc">
-  <meta name="description" content="Zhishan Tao’s interview slides on Qwen3-VL post-training, ReSight, CARA and LASER.">
+  <meta name="description" content="Zhishan Tao’s interview slides on Qwen3-VL post-training, ReSight and CARA.">
   <title>Zhishan Tao · Research Slides</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="slides.css?v=20261128-interview">
+  <link rel="stylesheet" href="slides.css?v=20261128-lightnav">
   <script src="slides.js?v=20261128-interview" defer></script>
 </head>
 <body>
@@ -39,24 +39,18 @@
   <section class="slide coral" id="internship-task" data-title="Internship · Multi-frame visual grounding" aria-labelledby="intern-task-title">
     <header>
       <div class="eyebrow reveal">Internship · 酷哇科技 · Sep. 2026–Present</div>
-      <h2 class="slide-title reveal" id="intern-task-title">Multi-frame<br><span class="accent">visual grounding</span></h2>
+      <h2 class="slide-title reveal" id="intern-task-title">Multi-frame <span class="accent">visual grounding</span></h2>
       <p class="slide-lede reveal">Use the video history to identify the referred object and locate it in the current frame when visible.</p>
     </header>
-    <div class="slide-body concept-layout">
-      <div class="reveal">
-        <div class="media-frame temporal-example">
-          <span class="small-label">Illustrative sequence</span>
-          <p class="temporal-query">“Locate the red object in the current frame.”</p>
-          <table class="temporal-table">
-            <thead><tr><th scope="col">Earlier frame</th><th scope="col">Recent frame</th><th scope="col">Current frame</th></tr></thead>
-            <tbody><tr><td>Visible</td><td>Visible</td><td>Out of view</td></tr></tbody>
-          </table>
-          <p class="temporal-target"><strong>Current-frame label</strong> <span>Not visible</span></p>
-        </div>
-      </div>
-      <div class="editorial-copy">
-        <div class="reveal"><span class="small-label">Failure mode</span><h3>Stale evidence</h3><p>When the viewpoint changes, a valid location in an earlier frame can become a false detection in the current frame.</p></div>
-        <div class="reveal"><span class="small-label">Supervision</span><h3>Visibility and location</h3><p>Train on current-frame visibility and a target point for visible objects.</p></div>
+    <div class="slide-body method-grid internship-method">
+      <figure class="media-frame reveal">
+        <button class="zoom-image" type="button" aria-label="Enlarge LightNav-0 reference figure"><img src="assets/slides-lightnav-framework.png" alt="LightNav-0 architecture showing the Slow-Fast History Compressor, VLM, pointing tokens and navigation action tokens" width="1358" height="712"></button>
+        <figcaption class="figure-caption">Slow/Fast reference · <a href="https://arxiv.org/html/2608.30935v2#S3.F2">Wang et al., LightNav-0, Fig. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+      <div class="method-notes" aria-label="Internship workflow">
+        <div class="method-note reveal"><b>01 · Sampling</b><h3>Slow/Fast video context</h3><p>Sample recent frames densely and distant history sparsely.</p></div>
+        <div class="method-note reveal"><b>02 · Alignment</b><h3>Current-frame supervision</h3><p>Keep original frame indices to align each clip and instruction with its current-frame labels.</p></div>
+        <div class="method-note reveal"><b>03 · Prediction</b><h3>Visibility and point</h3><p>Predict current-frame visibility and a 2D point for visible targets.</p></div>
       </div>
     </div>
     <footer class="slide-foot"><a href="#internship-post-training">Post-training &amp; evaluation ↗</a><span>03</span></footer>
@@ -69,9 +63,9 @@
     </header>
     <div class="slide-body results-layout intern-training">
       <div class="method-notes">
-        <div class="method-note reveal"><b>01 · Data</b><h3>SlowFast frame sampling</h3><p>Sample recent frames densely and earlier frames sparsely. Preserve frame indices, verify label alignment, and keep train and validation video sequences separate.</p></div>
-        <div class="method-note reveal"><b>02 · SFT</b><h3>Multi-GPU LoRA</h3><p>Add current-frame visibility and point supervision to the team’s Qwen3-VL training pipeline.</p></div>
-        <div class="method-note reveal"><b>03 · Evaluation</b><h3>Strict and tolerance-based match</h3><p>Check exact label agreement. For visible targets, also check whether the predicted point lands near the annotation.</p></div>
+        <div class="method-note reveal"><b>01 · Data quality</b><h3>Sequence-level validation</h3><p>Check frame references and labels. Keep entire video sequences in separate training and validation splits.</p></div>
+        <div class="method-note reveal"><b>02 · SFT</b><h3>Multi-GPU LoRA</h3><p>Fine-tune Qwen3-VL with LoRA across multiple GPUs using current-frame visibility and point labels.</p></div>
+        <div class="method-note reveal"><b>03 · Evaluation</b><h3>Strict match and point tolerance</h3><p>Check exact agreement and measure whether visible-target predictions fall within the annotation’s neighborhood.</p></div>
       </div>
       <div class="big-metric reveal"><span class="small-label">Training set</span><strong>~268K</strong><p>Single-view training samples</p></div>
     </div>
@@ -82,9 +76,8 @@
     <header><div class="eyebrow reveal">Selected works</div><h2 class="slide-title reveal" id="works-title">Evidence for<br><span class="accent">multimodal decisions</span></h2></header>
     <div class="slide-body work-cards">
       <a class="work-card reveal" href="#internship-task"><div class="work-card-head"><span>01</span><span>Internship</span></div><div class="work-card-media internship-card-media" aria-hidden="true"><strong>Qwen3-VL</strong><span>Multi-frame grounding</span></div><h3>Visual post-training</h3><p>Align video history with current-frame supervision.</p><span class="work-status">酷哇科技 · Sep. 2026–Present</span></a>
-      <a class="work-card reveal" href="#slide-7"><div class="work-card-head"><span>02</span><span>ReSight</span></div><div class="work-card-media"><img src="assets/slides-resight-overview.webp" alt="ReSight framework overview" width="2400" height="700"></div><h3>Evidence verification</h3><p>Inspect records or MRI regions to resolve a specific concern.</p><span class="work-status">CVPR · Under review · First author</span></a>
+      <a class="work-card reveal" href="#slide-7"><div class="work-card-head"><span>02</span><span>ReSight</span></div><div class="work-card-media"><img src="assets/slides-resight-framework.webp" alt="ReSight framework with EVA and VSR" width="2400" height="1264"></div><h3>Evidence verification</h3><p>Inspect records or MRI regions to resolve a specific concern.</p><span class="work-status">CVPR · Under review · First author</span></a>
       <a class="work-card reveal" href="#slide-4"><div class="work-card-head"><span>03</span><span>CARA</span></div><div class="work-card-media"><img src="assets/cara-framework.webp" alt="CARA framework" width="2706" height="1418"></div><h3>Interpretable prediction</h3><p>Ground collision anticipation in human-readable risk concepts.</p><span class="work-status">ACM Multimedia 2026 · First author</span></a>
-      <a class="work-card reveal" href="#slide-10"><div class="work-card-head"><span>04</span><span>LASER</span></div><div class="work-card-media"><img src="assets/laser-framework.webp" alt="LASER method" width="1455" height="654"></div><h3>Reliable decoding</h3><p>Revise a token only when cross-layer evidence supports correction.</p><span class="work-status">AAAI · Under review · First author</span></a>
     </div>
     <footer class="slide-foot"><div class="interview-links"><a href="#internship-post-training">Post-training focus ↗</a><a href="#slide-7">Applied algorithms focus ↗</a></div><span>05</span></footer>
   </section>
@@ -121,10 +114,10 @@
   </section>
 
   <section class="slide rose" id="slide-7" data-title="ReSight · Framework" aria-labelledby="ad-core-title">
-    <header><div class="eyebrow reveal">ReSight · 01 / 02</div><h2 class="slide-title reveal" id="ad-core-title">Concern-guided<br><span class="accent">diagnostic reassessment</span></h2></header>
+    <header><div class="eyebrow reveal">ReSight · 01 / 02</div><h2 class="slide-title reveal" id="ad-core-title">Concern-guided <span class="accent">diagnostic reassessment</span></h2></header>
     <div class="slide-body cases-layout resight-overview">
-      <figure class="media-frame reveal"><button class="zoom-image" type="button" data-zoom-src="assets/slides-resight-framework.webp" aria-label="Enlarge full ReSight framework"><img src="assets/slides-resight-overview.webp" alt="ReSight overview: multimodal assessment, concern-guided evidence acquisition, EVA verification, and VSR reassessment" width="2400" height="700"></button></figure>
-      <p class="result-caption reveal">An unresolved premise in the initial assessment guides a targeted check of available records or a region in the existing MRI scan.</p>
+      <figure class="media-frame reveal"><button class="zoom-image" type="button" aria-label="Enlarge full ReSight framework"><img src="assets/slides-resight-framework.webp" alt="Complete ReSight method figure showing (a) the overall framework, (b) Evidence Verification Attention, and (c) Verification-State Routing with their examples" width="2400" height="1264"></button></figure>
+      <p class="result-caption reveal">Check an unresolved premise against available records or a region in the existing MRI scan.</p>
     </div>
     <footer class="slide-foot"><a href="#slide-8">Evidence verification &amp; routing ↗</a><span>09</span></footer>
   </section>
@@ -150,42 +143,15 @@
     <footer class="slide-foot"><span>Development-set shadow evaluation of GEST candidate transitions with fixed main-model outputs.</span><span>11</span></footer>
   </section>
 
-  <section class="slide" id="slide-10" data-title="LASER · Method" aria-labelledby="laser-method-title">
-    <header><div class="eyebrow reveal">LASER · 01 / 03</div><h2 class="slide-title reveal" id="laser-method-title">Selective correction with<br><span class="accent">cross-layer evidence</span></h2><p class="slide-lede reveal">Layer disagreement alone does not establish that a revision is reliable.</p></header>
-    <div class="slide-body method-grid laser-method-layout">
-      <figure class="media-frame reveal"><button class="zoom-image" type="button" aria-label="Enlarge LASER framework"><img src="assets/laser-framework.webp" alt="LASER: layer-wise readout, evidence-aware arbitration and selective generation" width="1455" height="654"></button></figure>
-      <div class="method-notes"><div class="method-note reveal"><b>01 · Need</b><h3>Should we revise?</h3><p>Read layer distributions through the shared LM head. Estimate correction need with JSD.</p></div><div class="method-note reveal"><b>02 · Support</b><h3>Is evidence reliable?</h3><p>Assess cross-layer support and directional advantage in a shared candidate space.</p></div><div class="method-note reveal"><b>03 · Gate</b><h3>Selective fusion</h3><p>Fuse only when both conditions hold. Otherwise preserve the original distribution.</p></div></div>
-    </div>
-    <footer class="slide-foot"><a href="projects/laser.html">AAAI · Under review · First author ↗</a><span>12</span></footer>
-  </section>
-
-  <section class="slide rose" id="slide-11" data-title="LASER · Token-level behavior" aria-labelledby="laser-cases-title">
-    <header><div class="eyebrow reveal">LASER · 02 / 03</div><h2 class="slide-title reveal" id="laser-cases-title">When to revise.<br><span class="accent">When to preserve.</span></h2></header>
-    <div class="slide-body cases-layout">
-      <figure class="media-frame reveal"><button class="zoom-image" type="button" aria-label="Enlarge LASER token-level cases"><img src="assets/laser-cases.webp" alt="Cat and shoe-rack examples with cross-layer token probabilities, gating and fusion weights" width="2925" height="1226"></button></figure>
-      <div class="case-notes"><div class="reveal"><span class="small-label">Stable evidence</span><h3>“cat” / “shoes”</h3><p>Keep the gate closed and preserve the original distribution.</p></div><div class="reveal"><span class="small-label">Candidate correction</span><h3>“hiding” / “metal”</h3><p>Check correction need and evidence utility before fusion.</p></div></div>
-    </div>
-    <footer class="slide-foot"><span>Token-level diagnostics from the paper; not a full-answer before/after comparison.</span><span>13</span></footer>
-  </section>
-
-  <section class="slide" id="slide-12" data-title="LASER · Evaluation" aria-labelledby="laser-results-title">
-    <header><div class="eyebrow reveal">LASER · 03 / 03</div><h2 class="slide-title reveal" id="laser-results-title">Hallucination reduction<br><span class="accent">without additional training</span></h2></header>
-    <div class="slide-body laser-results">
-      <div class="evaluation-table reveal"><table><caption>Selected LLaVA-1.5 results</caption><thead><tr><th scope="col">Evaluation</th><th scope="col">Comparator</th><th scope="col">LASER</th></tr></thead><tbody><tr><th scope="row">CHAIR<sub>s</sub> ↓ <small>Beam decoding</small></th><td><span>VISTA</span>17.7</td><td class="score">15.4</td></tr><tr><th scope="row">CHAIR<sub>i</sub> ↓ <small>Beam decoding</small></th><td><span>VISTA</span>6.5</td><td class="score">3.9</td></tr><tr><th scope="row">POPE F1 ↑</th><td><span>DeCo</span>86.2</td><td class="score">90.9</td></tr></tbody></table><p class="figure-caption">CHAIR and POPE retain the separate comparators reported in the paper.</p></div>
-      <div class="evaluation-scope"><div class="scope-metric reveal"><strong>5</strong><span>multimodal model families</span></div><div class="scope-metric reveal"><strong>4</strong><span>benchmarks<br>CHAIR / POPE / AMBER / MME</span></div><div class="scope-metric reveal"><strong>0</strong><span>additional training updates</span></div><p class="reveal">Greedy, Beam and Nucleus decoding<br>Component ablations &amp; token-level analysis</p></div>
-    </div>
-    <footer class="slide-foot"><a href="projects/laser.html#method">LASER implementation &amp; evaluation ↗</a><span>14</span></footer>
-  </section>
-
   <section class="slide closing" id="slide-13" data-title="Closing" aria-labelledby="closing-title">
-    <div class="slide-body closing-wrap"><div><h2 class="reveal" id="closing-title">Thank you.</h2><div class="closing-summary reveal"><a href="#internship-task">Internship</a><a href="#slide-7">ReSight</a><a href="#slide-4">CARA</a><a href="#slide-10">LASER</a></div><p class="closing-name reveal">Zhishan Tao</p><p class="closing-contact reveal"><a href="mailto:zhishantao@sjtu.edu.cn">zhishantao@sjtu.edu.cn</a><a href="index.html">peach-mountain.github.io ↗</a></p></div></div>
+    <div class="slide-body closing-wrap"><div><h2 class="reveal" id="closing-title">Thank you.</h2><div class="closing-summary reveal"><a href="#internship-task">Internship</a><a href="#slide-7">ReSight</a><a href="#slide-4">CARA</a></div><p class="closing-name reveal">Zhishan Tao</p><p class="closing-contact reveal"><a href="mailto:zhishantao@sjtu.edu.cn">zhishantao@sjtu.edu.cn</a><a href="index.html">peach-mountain.github.io ↗</a></p></div></div>
   </section>
 
-  <div class="deck-ui"><a class="home-link" href="index.html" aria-label="Back to homepage">↖ Home</a><div class="slide-count" role="status" aria-live="polite" aria-atomic="true"><span id="current-count">01</span> / <span id="total-count">15</span></div><nav class="nav-dots" id="nav-dots" aria-label="Slide navigation"></nav><div class="controls"><button class="control fullscreen" id="fullscreen" type="button" aria-label="Enter fullscreen (F)" title="Fullscreen · F">⛶</button><button class="control" id="prev" type="button" aria-label="Previous slide" title="Previous · ←">←</button><button class="control" id="next" type="button" aria-label="Next slide" title="Next · → / Space">→</button></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></div>
+  <div class="deck-ui"><a class="home-link" href="index.html" aria-label="Back to homepage">↖ Home</a><div class="slide-count" role="status" aria-live="polite" aria-atomic="true"><span id="current-count">01</span> / <span id="total-count">12</span></div><nav class="nav-dots" id="nav-dots" aria-label="Slide navigation"></nav><div class="controls"><button class="control fullscreen" id="fullscreen" type="button" aria-label="Enter fullscreen (F)" title="Fullscreen · F">⛶</button><button class="control" id="prev" type="button" aria-label="Previous slide" title="Previous · ←">←</button><button class="control" id="next" type="button" aria-label="Next slide" title="Next · → / Space">→</button></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></div>
 </main>
 <dialog class="image-dialog" aria-label="Enlarged research figure"><button class="dialog-close" type="button" aria-label="Close enlarged figure">×</button><img alt=""><p>Esc to close</p></dialog>
 <noscript><p class="noscript-note">JavaScript is disabled. All slides appear below in reading order.</p></noscript>
-<!-- Content sources: index.html and projects/cara.html, projects/eviloop-ad.html, projects/laser.html.
+<!-- Content sources: updated CV, index.html, projects/cara.html and projects/eviloop-ad.html.
      Visual reference: https://selen-suyue.github.io/slides.html. Independently implemented for Zhishan Tao. -->
 </body>
 </html>
